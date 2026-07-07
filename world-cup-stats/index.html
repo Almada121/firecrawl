@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Catar 2022 em Números</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --page: #f6f1e9;
+    --surface: #faf8f5;
+    --ink: #211812;
+    --ink-2: #5d5348;
+    --ink-3: #8f8478;
+    --grid: #e6ddd0;
+    --rule: #d8cdbc;
+    --accent: #8a1538;        /* grená Catar — UI/texto */
+    --accent-ink: #7c1130;
+    --s1: #b0234f;            /* série 1 (validada, light) */
+    --s2: #2a78d6;            /* série 2 (validada, light) */
+    --gold: #9a7a1e;
+    --gold-soft: #f0e6c8;
+    --pill: #efe8db;
+    --shadow: rgba(33, 24, 18, .07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #100d0b;
+      --surface: #191412;
+      --ink: #f3ece3;
+      --ink-2: #c2b7ab;
+      --ink-3: #8f8478;
+      --grid: #2b2420;
+      --rule: #382f28;
+      --accent: #e0728f;
+      --accent-ink: #e88ba3;
+      --s1: #d16a86;          /* série 1 (validada, dark) */
+      --s2: #3987e5;          /* série 2 (validada, dark) */
+      --gold: #d3ab3c;
+      --gold-soft: #2e2716;
+      --pill: #241d18;
+      --shadow: rgba(0, 0, 0, .35);
+    }
+  }
+  :root[data-theme="light"] {
+    --page: #f6f1e9; --surface: #faf8f5; --ink: #211812; --ink-2: #5d5348;
+    --ink-3: #8f8478; --grid: #e6ddd0; --rule: #d8cdbc; --accent: #8a1538;
+    --accent-ink: #7c1130; --s1: #b0234f; --s2: #2a78d6; --gold: #9a7a1e;
+    --gold-soft: #f0e6c8; --pill: #efe8db; --shadow: rgba(33,24,18,.07);
+  }
+  :root[data-theme="dark"] {
+    --page: #100d0b; --surface: #191412; --ink: #f3ece3; --ink-2: #c2b7ab;
+    --ink-3: #8f8478; --grid: #2b2420; --rule: #382f28; --accent: #e0728f;
+    --accent-ink: #e88ba3; --s1: #d16a86; --s2: #3987e5; --gold: #d3ab3c;
+    --gold-soft: #2e2716; --pill: #241d18; --shadow: rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.55 -apple-system, "Segoe UI", system-ui, Roboto, "Helvetica Neue", sans-serif;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- cabeçalho ---------- */
+  header.top {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--page);
+    border-bottom: 1px solid var(--rule);
+  }
+  .top-inner {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 0; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+  .brand .mark {
+    font-weight: 900; font-size: 18px; letter-spacing: -.02em;
+    color: var(--accent);
+  }
+  .brand .year { font-size: 13px; color: var(--ink-3); letter-spacing: .1em; }
+  nav.tabs { display: flex; gap: 6px; }
+  nav.tabs button {
+    appearance: none; border: 1px solid transparent; background: none;
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--ink-2);
+    padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  }
+  nav.tabs button:hover { background: var(--pill); color: var(--ink); }
+  nav.tabs button[aria-selected="true"] {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  :root[data-theme="dark"] nav.tabs button[aria-selected="true"],
+  nav.tabs button[aria-selected="true"]:is(:root[data-theme="dark"] *) { color: #16090e; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) nav.tabs button[aria-selected="true"] { color: #16090e; }
+  }
+  nav.tabs button:focus-visible,
+  th.sortable:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 56px 0 36px; border-bottom: 1px solid var(--rule); }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: .18em; font-size: 12px;
+    font-weight: 700; color: var(--accent); margin: 0 0 10px;
+  }
+  .hero h1 {
+    margin: 0 0 12px; font-size: clamp(34px, 6vw, 58px); line-height: 1.02;
+    font-weight: 900; letter-spacing: -.03em; text-wrap: balance;
+  }
+  .hero p.lede { margin: 0; max-width: 62ch; color: var(--ink-2); font-size: 17px; }
+  .scoreline {
+    display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-top: 22px; padding: 10px 16px;
+    border: 1px solid var(--rule); border-radius: 10px; background: var(--surface);
+    font-variant-numeric: tabular-nums;
+  }
+  .scoreline .t { font-weight: 800; }
+  .scoreline .s { font-weight: 900; font-size: 20px; color: var(--accent); }
+  .scoreline .p { font-size: 13px; color: var(--ink-3); }
+  .statstrip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0; margin: 30px 0 0; border-top: 1px solid var(--rule);
+  }
+  .statstrip .cell { padding: 16px 18px 4px 0; border-right: 1px solid var(--rule); }
+  .statstrip .cell:last-child { border-right: none; }
+  .statstrip .n { font-size: clamp(26px, 3.4vw, 38px); font-weight: 900; letter-spacing: -.02em; }
+  .statstrip .l { font-size: 12.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .1em; }
+
+  /* ---------- seções ---------- */
+  section.panel { padding: 44px 0 12px; }
+  section.panel[hidden] { display: none; }
+  .sec-head { margin-bottom: 26px; }
+  .sec-head h2 {
+    margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 34px); font-weight: 900;
+    letter-spacing: -.02em; text-wrap: balance;
+  }
+  .sec-head p { margin: 0; color: var(--ink-2); max-width: 68ch; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 12px; padding: 20px 22px; box-shadow: 0 1px 2px var(--shadow);
+  }
+  .card h3 { margin: 0 0 4px; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+  .card .sub { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-3); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 22px 0; }
+  @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* prêmios / pódio */
+  .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin: 0 0 26px; }
+  .award {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .award .tag {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--gold);
+    background: var(--gold-soft); border-radius: 999px; padding: 3px 10px; margin-bottom: 10px;
+  }
+  .award .who { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+  .award .why { font-size: 13.5px; color: var(--ink-2); margin-top: 3px; }
+
+  /* tabela */
+  .table-tools { display: flex; gap: 12px; align-items: center; margin: 0 0 12px; flex-wrap: wrap; }
+  .table-tools input {
+    font: inherit; font-size: 14px; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+    padding: 8px 12px; width: min(320px, 100%);
+  }
+  .table-tools .hint { font-size: 13px; color: var(--ink-3); }
+  .tbl-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 700px; font-size: 14.5px; }
+  thead th {
+    text-align: right; font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--ink-3); font-weight: 700; padding: 12px 14px;
+    border-bottom: 1px solid var(--rule); white-space: nowrap;
+  }
+  thead th.name, tbody td.name { text-align: left; }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover { color: var(--ink); }
+  th.sortable .arr { display: inline-block; width: 1em; color: var(--accent); }
+  tbody td {
+    padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--grid);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--pill); }
+  td.name { font-weight: 700; }
+  td.name .team { font-weight: 400; color: var(--ink-3); font-size: 13px; margin-left: 8px; }
+  .pos-pill {
+    display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--ink-2);
+    background: var(--pill); border-radius: 6px; padding: 2px 8px;
+  }
+  td.rating { font-weight: 800; color: var(--accent-ink); }
+  .tfoot-note { font-size: 12.5px; color: var(--ink-3); margin: 10px 2px 0; }
+
+  /* gráficos */
+  .chart { width: 100%; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .chart text { font: 12.5px -apple-system, "Segoe UI", system-ui, Roboto, sans-serif; fill: var(--ink-2); }
+  .chart text.val { font-weight: 700; fill: var(--ink); font-variant-numeric: tabular-nums; }
+  .chart text.cat { fill: var(--ink-2); }
+  .chart line.grid { stroke: var(--grid); stroke-width: 1; }
+  .chart line.axis { stroke: var(--rule); stroke-width: 1; }
+  .legend { display: flex; gap: 18px; margin: 2px 0 12px; font-size: 13px; color: var(--ink-2); }
+  .legend .k { display: inline-flex; align-items: center; gap: 7px; }
+  .legend .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  #tooltip {
+    position: fixed; z-index: 60; pointer-events: none; display: none;
+    background: var(--ink); color: var(--page);
+    font-size: 12.5px; line-height: 1.4; padding: 7px 10px; border-radius: 8px;
+    box-shadow: 0 4px 14px var(--shadow); max-width: 240px;
+    font-variant-numeric: tabular-nums;
+  }
+  #tooltip b { display: block; font-size: 13px; }
+
+  /* seleções — final four */
+  .finalfour { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin-bottom: 26px; }
+  .ff {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+    padding: 16px 18px; position: relative;
+  }
+  .ff.champ { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+  .ff .place { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .ff.champ .place { color: var(--gold); }
+  .ff .team { font-size: 21px; font-weight: 900; letter-spacing: -.01em; margin: 4px 0 2px; }
+  .ff .note { font-size: 13.5px; color: var(--ink-2); }
+
+  /* torneio — tiles e records */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 26px; }
+  .tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; }
+  .tile .n { font-size: clamp(24px, 3vw, 32px); font-weight: 900; letter-spacing: -.02em; }
+  .tile .l { font-size: 12.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .09em; margin-top: 2px; }
+  .tile .d { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+  .records { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 720px) { .records { grid-template-columns: 1fr; } }
+  .records li {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 11px 2px; border-bottom: 1px solid var(--grid); font-size: 14.5px;
+  }
+  .records li .k { color: var(--ink-2); }
+  .records li .v { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
+  footer.site {
+    margin-top: 48px; padding: 26px 0 40px; border-top: 1px solid var(--rule);
+    font-size: 13px; color: var(--ink-3);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .chart rect.bar { transition: opacity .12s ease; }
+  }
+  .chart rect.bar:hover { opacity: .82; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <span class="mark">CATAR 2022</span>
+      <span class="year">EM NÚMEROS</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Seções">
+      <button role="tab" id="tab-jogadores" aria-selected="true" aria-controls="jogadores">Jogadores</button>
+      <button role="tab" id="tab-selecoes" aria-selected="false" aria-controls="selecoes">Seleções</button>
+      <button role="tab" id="tab-torneio" aria-selected="false" aria-controls="torneio">O Torneio</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Copa do Mundo FIFA · Catar · 20 nov – 18 dez 2022</p>
+    <h1>A Copa da despedida perfeita, em números.</h1>
+    <p class="lede">
+      Desempenho individual jogador por jogador, campanha de cada seleção e os
+      recordes de um torneio que terminou com a final mais dramática da história
+      das Copas.
+    </p>
+    <div class="scoreline" aria-label="Placar da final">
+      <span class="t">Argentina</span><span class="s">3 × 3</span><span class="t">França</span>
+      <span class="p">(4 × 2 nos pênaltis) · Final · Estádio Lusail</span>
+    </div>
+    <div class="statstrip">
+      <div class="cell"><div class="n">172</div><div class="l">gols — recorde</div></div>
+      <div class="cell"><div class="n">64</div><div class="l">partidas</div></div>
+      <div class="cell"><div class="n">32</div><div class="l">seleções</div></div>
+      <div class="cell"><div class="n">3,40 mi</div><div class="l">público total</div></div>
+    </div>
+  </section>
+
+  <!-- =================== JOGADORES =================== -->
+  <section class="panel" id="jogadores" role="tabpanel" aria-labelledby="tab-jogadores">
+    <div class="sec-head">
+      <h2>Desempenho dos jogadores</h2>
+      <p>
+        Os destaques individuais do torneio: jogos, gols, assistências, minutos e
+        nota média por partida. Clique nos cabeçalhos para reordenar a tabela.
+      </p>
+    </div>
+
+    <div class="awards">
+      <div class="award">
+        <span class="tag">Bola de Ouro</span>
+        <div class="who">Lionel Messi</div>
+        <div class="why">7 gols e 3 assistências — decisivo em todo o mata-mata.</div>
+      </div>
+      <div class="award">
+        <span class="tag">Chuteira de Ouro</span>
+        <div class="who">Kylian Mbappé</div>
+        <div class="why">8 gols, incluindo um hat-trick na final.</div>
+      </div>
+      <div class="award">
+        <span class="tag">Luva de Ouro</span>
+        <div class="who">Emiliano Martínez</div>
+        <div class="why">Defesas decisivas nos pênaltis contra Holanda e França.</div>
+      </div>
+      <div class="award">
+        <span class="tag">Melhor Jovem</span>
+        <div class="who">Enzo Fernández</div>
+        <div class="why">Saiu do banco na 2ª rodada e virou titular absoluto.</div>
+      </div>
+    </div>
+
+    <div class="table-tools">
+      <input id="player-filter" type="search" placeholder="Filtrar por jogador ou seleção…" aria-label="Filtrar jogadores">
+      <span class="hint" id="player-count"></span>
+    </div>
+    <div class="tbl-scroll">
+      <table id="player-table" aria-label="Estatísticas dos jogadores">
+        <thead><tr></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="tfoot-note">
+      Nota média no estilo dos portais de estatística (escala 0–10, média por partida disputada).
+      V, E e D das seleções contam decisões nos pênaltis como empate, critério oficial da FIFA.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Artilheiros do torneio</h3>
+        <p class="sub">Gols marcados (sem contar disputas de pênaltis)</p>
+        <div class="chart" id="chart-scorers"></div>
+      </div>
+      <div class="card">
+        <h3>Garçons — líderes em assistências</h3>
+        <p class="sub">Passes para gol no torneio</p>
+        <div class="chart" id="chart-assists"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== SELEÇÕES =================== -->
+  <section class="panel" id="selecoes" role="tabpanel" aria-labelledby="tab-selecoes" hidden>
+    <div class="sec-head">
+      <h2>Desempenho das seleções</h2>
+      <p>
+        A campanha das oito seleções que chegaram às quartas de final — a Argentina
+        perdeu na estreia e terminou campeã; o Marrocos fez história como o primeiro
+        semifinalista africano.
+      </p>
+    </div>
+
+    <div class="finalfour">
+      <div class="ff champ">
+        <div class="place">Campeã · 3º título</div>
+        <div class="team">Argentina</div>
+        <div class="note">Perdeu a estreia (1×2 Arábia Saudita) e venceu tudo depois.</div>
+      </div>
+      <div class="ff">
+        <div class="place">Vice-campeã</div>
+        <div class="team">França</div>
+        <div class="note">Melhor ataque da Copa (16 gols); quase o bicampeonato seguido.</div>
+      </div>
+      <div class="ff">
+        <div class="place">3º lugar</div>
+        <div class="team">Croácia</div>
+        <div class="note">Duas Copas seguidas no pódio, com Modrić aos 37 anos.</div>
+      </div>
+      <div class="ff">
+        <div class="place">4º lugar</div>
+        <div class="team">Marrocos</div>
+        <div class="note">Primeira seleção africana em uma semifinal de Copa.</div>
+      </div>
+    </div>
+
+    <div class="tbl-scroll">
+      <table id="team-table" aria-label="Campanha das seleções">
+        <thead>
+          <tr>
+            <th class="name">Seleção</th><th>J</th><th>V</th><th>E</th><th>D</th>
+            <th>GP</th><th>GC</th><th>Saldo</th><th class="name">Campanha</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="tfoot-note">J = jogos · V/E/D = vitórias, empates e derrotas no tempo normal + prorrogação · GP/GC = gols pró e contra.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Ataque × defesa</h3>
+        <p class="sub">Gols marcados e sofridos pelas oito melhores campanhas</p>
+        <div class="legend" aria-hidden="true">
+          <span class="k"><span class="sw" style="background:var(--s1)"></span>Gols pró</span>
+          <span class="k"><span class="sw" style="background:var(--s2)"></span>Gols contra</span>
+        </div>
+        <div class="chart" id="chart-teams"></div>
+      </div>
+      <div class="card">
+        <h3>Leituras rápidas</h3>
+        <p class="sub">O que a campanha de cada uma conta</p>
+        <ul class="records">
+          <li><span class="k">Melhor ataque</span><span class="v">França — 16 gols</span></li>
+          <li><span class="k">Melhor defesa</span><span class="v">Marrocos — 1 gol sofrido até a semi</span></li>
+          <li><span class="k">Melhor saldo</span><span class="v">Inglaterra — +9</span></li>
+          <li><span class="k">Rei dos pênaltis</span><span class="v">Croácia — 2 classificações</span></li>
+          <li><span class="k">Maior zebra</span><span class="v">Arábia Saudita 2×1 Argentina</span></li>
+          <li><span class="k">Queda mais cedo</span><span class="v">Alemanha e Bélgica na fase de grupos</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== TORNEIO =================== -->
+  <section class="panel" id="torneio" role="tabpanel" aria-labelledby="tab-torneio" hidden>
+    <div class="sec-head">
+      <h2>O torneio em geral</h2>
+      <p>
+        A primeira Copa no Oriente Médio — e no meio da temporada europeia — bateu o
+        recorde de gols e terminou com média de 2,69 por partida.
+      </p>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><div class="n">172</div><div class="l">gols</div><div class="d">Recorde de Copas, superando os 171 de 1998 e 2014.</div></div>
+      <div class="tile"><div class="n">2,69</div><div class="l">gols por jogo</div><div class="d">120 na fase de grupos, 52 no mata-mata.</div></div>
+      <div class="tile"><div class="n">53.191</div><div class="l">público médio</div><div class="d">3.404.252 espectadores no total.</div></div>
+      <div class="tile"><div class="n">227</div><div class="l">cartões amarelos</div><div class="d">E 4 vermelhos — 18 amarelos só em Holanda × Argentina.</div></div>
+      <div class="tile"><div class="n">2</div><div class="l">hat-tricks</div><div class="d">Gonçalo Ramos (oitavas) e Mbappé (final).</div></div>
+      <div class="tile"><div class="n">5</div><div class="l">decisões nos pênaltis</div><div class="d">Croácia (2×), Marrocos, e a Argentina nas quartas e na final.</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Gols por fase</h3>
+        <p class="sub">Total de gols e média por partida em cada fase</p>
+        <div class="chart" id="chart-stages"></div>
+      </div>
+      <div class="card">
+        <h3>Recordes e marcos</h3>
+        <p class="sub">O que Catar 2022 deixou para a história</p>
+        <ul class="records">
+          <li><span class="k">Maior goleada</span><span class="v">Espanha 7×0 Costa Rica</span></li>
+          <li><span class="k">Jogo com mais gols</span><span class="v">Inglaterra 6×2 Irã</span></li>
+          <li><span class="k">Gol mais rápido</span><span class="v">Alphonso Davies, aos 68s</span></li>
+          <li><span class="k">Goleador mais velho</span><span class="v">Pepe, 39 anos</span></li>
+          <li><span class="k">Mais jogos em Copas</span><span class="v">Messi — 26, novo recorde</span></li>
+          <li><span class="k">Gols de Mbappé em Copas</span><span class="v">12 aos 24 anos</span></li>
+          <li><span class="k">Arbitragem</span><span class="v">Stéphanie Frappart, 1ª mulher a apitar jogo de Copa masculina</span></li>
+          <li><span class="k">Fair Play</span><span class="v">Inglaterra</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    Dados da Copa do Mundo FIFA Catar 2022, compilados de fontes públicas (FIFA e
+    portais de estatística). Notas médias são aproximadas e seguem a escala 0–10
+    usada por esses portais. V/E/D contam decisões por pênaltis como empates.
+  </footer>
+</div>
+
+<div id="tooltip" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- dados ---------------- */
+  var PLAYERS = [
+    { nome: "Lionel Messi",      sel: "Argentina",  pos: "ATA", j: 7, g: 7, a: 3, min: 690, nota: 8.6 },
+    { nome: "Kylian Mbappé",     sel: "França",     pos: "ATA", j: 7, g: 8, a: 2, min: 649, nota: 8.3 },
+    { nome: "Antoine Griezmann", sel: "França",     pos: "MEI", j: 7, g: 0, a: 3, min: 641, nota: 7.9 },
+    { nome: "Julián Álvarez",    sel: "Argentina",  pos: "ATA", j: 7, g: 4, a: 0, min: 526, nota: 7.7 },
+    { nome: "Luka Modrić",       sel: "Croácia",    pos: "MEI", j: 7, g: 0, a: 1, min: 651, nota: 7.6 },
+    { nome: "Sofyan Amrabat",    sel: "Marrocos",   pos: "VOL", j: 7, g: 0, a: 0, min: 668, nota: 7.6 },
+    { nome: "Dominik Livaković", sel: "Croácia",    pos: "GOL", j: 7, g: 0, a: 0, min: 690, nota: 7.6 },
+    { nome: "Joško Gvardiol",    sel: "Croácia",    pos: "ZAG", j: 7, g: 1, a: 0, min: 690, nota: 7.5 },
+    { nome: "Harry Kane",        sel: "Inglaterra", pos: "ATA", j: 5, g: 2, a: 3, min: 480, nota: 7.5 },
+    { nome: "Neymar",            sel: "Brasil",     pos: "ATA", j: 5, g: 2, a: 1, min: 397, nota: 7.5 },
+    { nome: "Enzo Fernández",    sel: "Argentina",  pos: "MEI", j: 7, g: 1, a: 1, min: 570, nota: 7.4 },
+    { nome: "Bukayo Saka",       sel: "Inglaterra", pos: "ATA", j: 5, g: 3, a: 0, min: 351, nota: 7.4 },
+    { nome: "Bruno Fernandes",   sel: "Portugal",   pos: "MEI", j: 5, g: 2, a: 1, min: 407, nota: 7.4 },
+    { nome: "Jude Bellingham",   sel: "Inglaterra", pos: "MEI", j: 5, g: 1, a: 1, min: 450, nota: 7.4 },
+    { nome: "Emiliano Martínez", sel: "Argentina",  pos: "GOL", j: 7, g: 0, a: 0, min: 690, nota: 7.4 },
+    { nome: "Yassine Bounou",    sel: "Marrocos",   pos: "GOL", j: 6, g: 0, a: 0, min: 549, nota: 7.4 },
+    { nome: "Olivier Giroud",    sel: "França",     pos: "ATA", j: 6, g: 4, a: 0, min: 431, nota: 7.3 },
+    { nome: "Cody Gakpo",        sel: "Holanda",    pos: "ATA", j: 5, g: 3, a: 0, min: 424, nota: 7.3 },
+    { nome: "Gonçalo Ramos",     sel: "Portugal",   pos: "ATA", j: 5, g: 3, a: 1, min: 180, nota: 7.3 },
+    { nome: "Enner Valencia",    sel: "Equador",    pos: "ATA", j: 3, g: 3, a: 0, min: 254, nota: 7.3 },
+    { nome: "Ivan Perišić",      sel: "Croácia",    pos: "ATA", j: 7, g: 1, a: 2, min: 620, nota: 7.3 },
+    { nome: "Achraf Hakimi",     sel: "Marrocos",   pos: "LAT", j: 6, g: 0, a: 1, min: 570, nota: 7.3 },
+    { nome: "Richarlison",       sel: "Brasil",     pos: "ATA", j: 5, g: 3, a: 0, min: 322, nota: 7.2 },
+    { nome: "Álvaro Morata",     sel: "Espanha",    pos: "ATA", j: 4, g: 3, a: 1, min: 224, nota: 7.2 },
+    { nome: "Marcus Rashford",   sel: "Inglaterra", pos: "ATA", j: 5, g: 3, a: 0, min: 181, nota: 7.2 },
+    { nome: "Salem Al-Dawsari",  sel: "Arábia Saudita", pos: "ATA", j: 3, g: 2, a: 0, min: 270, nota: 7.1 }
+  ];
+
+  var TEAMS = [
+    { sel: "Argentina",  j: 7, v: 4, e: 2, d: 1, gp: 15, gc: 8, campanha: "Campeã" },
+    { sel: "França",     j: 7, v: 5, e: 1, d: 1, gp: 16, gc: 8, campanha: "Vice-campeã" },
+    { sel: "Croácia",    j: 7, v: 2, e: 4, d: 1, gp: 8,  gc: 7, campanha: "3º lugar" },
+    { sel: "Marrocos",   j: 7, v: 3, e: 2, d: 2, gp: 6,  gc: 5, campanha: "4º lugar" },
+    { sel: "Inglaterra", j: 5, v: 3, e: 1, d: 1, gp: 13, gc: 4, campanha: "Quartas de final" },
+    { sel: "Holanda",    j: 5, v: 3, e: 2, d: 0, gp: 10, gc: 4, campanha: "Quartas de final" },
+    { sel: "Brasil",     j: 5, v: 3, e: 1, d: 1, gp: 8,  gc: 3, campanha: "Quartas de final" },
+    { sel: "Portugal",   j: 5, v: 3, e: 0, d: 2, gp: 12, gc: 6, campanha: "Quartas de final" }
+  ];
+
+  var STAGES = [
+    { fase: "Grupos",   jogos: 48, gols: 120 },
+    { fase: "Oitavas",  jogos: 8,  gols: 28 },
+    { fase: "Quartas",  jogos: 4,  gols: 10 },
+    { fase: "Semis",    jogos: 2,  gols: 5 },
+    { fase: "3º lugar", jogos: 1,  gols: 3 },
+    { fase: "Final",    jogos: 1,  gols: 6 }
+  ];
+
+  /* ---------------- utilidades ---------------- */
+  var tooltip = document.getElementById("tooltip");
+  function showTip(evt, html) {
+    tooltip.innerHTML = html;
+    tooltip.style.display = "block";
+    moveTip(evt);
+  }
+  function moveTip(evt) {
+    var x = evt.clientX + 14, y = evt.clientY + 14;
+    var r = tooltip.getBoundingClientRect();
+    if (x + r.width > window.innerWidth - 8) x = evt.clientX - r.width - 12;
+    if (y + r.height > window.innerHeight - 8) y = evt.clientY - r.height - 12;
+    tooltip.style.left = x + "px";
+    tooltip.style.top = y + "px";
+  }
+  function hideTip() { tooltip.style.display = "none"; }
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+  function fmt1(n) { return n.toFixed(1).replace(".", ","); }
+  function fmt2(n) { return n.toFixed(2).replace(".", ","); }
+
+  /* ---------------- abas ---------------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('nav.tabs [role="tab"]'));
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      selectTab(t);
+      history.replaceState(null, "", "#" + t.getAttribute("aria-controls"));
+    });
+  });
+  if (location.hash) {
+    var initial = document.getElementById("tab-" + location.hash.slice(1));
+    if (initial) selectTab(initial);
+  }
+
+  /* ---------------- tabela de jogadores ---------------- */
+  var COLS = [
+    { key: "nome", label: "Jogador", left: true },
+    { key: "pos",  label: "Pos." },
+    { key: "j",    label: "Jogos" },
+    { key: "g",    label: "Gols" },
+    { key: "a",    label: "Assist." },
+    { key: "min",  label: "Min." },
+    { key: "nota", label: "Nota média" }
+  ];
+  var sortKey = "nota", sortDir = -1, filterText = "";
+  var theadRow = document.querySelector("#player-table thead tr");
+  var tbody = document.querySelector("#player-table tbody");
+  var countEl = document.getElementById("player-count");
+
+  COLS.forEach(function (c) {
+    var th = document.createElement("th");
+    th.className = "sortable" + (c.left ? " name" : "");
+    th.tabIndex = 0;
+    th.setAttribute("role", "button");
+    th.innerHTML = c.label + ' <span class="arr"></span>';
+    function toggle() {
+      if (sortKey === c.key) sortDir = -sortDir;
+      else { sortKey = c.key; sortDir = c.key === "nome" || c.key === "pos" ? 1 : -1; }
+      renderTable();
+    }
+    th.addEventListener("click", toggle);
+    th.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    });
+    theadRow.appendChild(th);
+  });
+
+  function renderTable() {
+    var rows = PLAYERS.filter(function (p) {
+      if (!filterText) return true;
+      var t = (p.nome + " " + p.sel).toLowerCase();
+      return t.indexOf(filterText) !== -1;
+    });
+    rows.sort(function (a, b) {
+      var va = a[sortKey], vb = b[sortKey];
+      var cmp = typeof va === "string" ? va.localeCompare(vb, "pt") : va - vb;
+      if (cmp === 0) cmp = b.nota - a.nota;
+      return cmp * sortDir;
+    });
+    tbody.innerHTML = "";
+    rows.forEach(function (p) {
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td class="name">' + p.nome + '<span class="team">' + p.sel + "</span></td>" +
+        '<td><span class="pos-pill">' + p.pos + "</span></td>" +
+        "<td>" + p.j + "</td><td>" + p.g + "</td><td>" + p.a + "</td>" +
+        "<td>" + p.min + "</td>" +
+        '<td class="rating">' + fmt1(p.nota) + "</td>";
+      tbody.appendChild(tr);
+    });
+    countEl.textContent = rows.length + " de " + PLAYERS.length + " jogadores";
+    theadRow.querySelectorAll("th").forEach(function (th, i) {
+      th.querySelector(".arr").textContent =
+        COLS[i].key === sortKey ? (sortDir === -1 ? "↓" : "↑") : "";
+    });
+  }
+  document.getElementById("player-filter").addEventListener("input", function () {
+    filterText = this.value.trim().toLowerCase();
+    renderTable();
+  });
+  renderTable();
+
+  /* ---------------- tabela de seleções ---------------- */
+  var teamBody = document.querySelector("#team-table tbody");
+  TEAMS.forEach(function (t) {
+    var sg = t.gp - t.gc;
+    var tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td class="name">' + t.sel + "</td>" +
+      "<td>" + t.j + "</td><td>" + t.v + "</td><td>" + t.e + "</td><td>" + t.d + "</td>" +
+      "<td>" + t.gp + "</td><td>" + t.gc + "</td>" +
+      "<td>" + (sg > 0 ? "+" + sg : sg) + "</td>" +
+      '<td class="name">' + t.campanha + "</td>";
+    teamBody.appendChild(tr);
+  });
+
+  /* ---------------- gráficos (SVG) ---------------- */
+  var css = getComputedStyle(document.documentElement);
+  function color(name) { return css.getPropertyValue(name).trim(); }
+
+  /* barras horizontais de uma série, com rótulo direto */
+  function hBarChart(mount, items, opts) {
+    var W = 520, rowH = 34, padL = opts.padL, padR = 40, padT = 6;
+    var H = padT + items.length * rowH + 6;
+    var max = Math.max.apply(null, items.map(function (d) { return d.value; }));
+    var span = W - padL - padR;
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": opts.aria });
+
+    items.forEach(function (d, i) {
+      var y = padT + i * rowH;
+      var w = Math.max(4, (d.value / max) * span);
+      var cat = svgEl("text", { x: padL - 10, y: y + rowH / 2 + 4, "text-anchor": "end", "class": "cat" });
+      cat.textContent = d.label;
+      svg.appendChild(cat);
+
+      var bar = svgEl("rect", {
+        x: padL, y: y + 7, width: w, height: rowH - 14, rx: 4,
+        fill: "var(" + (d.colorVar || "--s1") + ")", "class": "bar"
+      });
+      bar.addEventListener("mouseenter", function (e) { showTip(e, d.tip); });
+      bar.addEventListener("mousemove", moveTip);
+      bar.addEventListener("mouseleave", hideTip);
+      svg.appendChild(bar);
+
+      var val = svgEl("text", { x: padL + w + 8, y: y + rowH / 2 + 4, "class": "val" });
+      val.textContent = d.valueLabel !== undefined ? d.valueLabel : d.value;
+      svg.appendChild(val);
+    });
+    svg.appendChild(svgEl("line", { x1: padL, y1: padT, x2: padL, y2: H - 4, "class": "axis" }));
+    mount.appendChild(svg);
+  }
+
+  var scorers = PLAYERS.filter(function (p) { return p.g >= 3; })
+    .sort(function (a, b) { return b.g - a.g || b.a - a.a; });
+  hBarChart(document.getElementById("chart-scorers"),
+    scorers.map(function (p) {
+      return {
+        label: p.nome, value: p.g,
+        tip: "<b>" + p.nome + " · " + p.sel + "</b>" + p.g + " gols · " + p.a +
+             " assistências<br>" + p.j + " jogos · nota " + fmt1(p.nota)
+      };
+    }),
+    { padL: 150, aria: "Artilheiros da Copa de 2022" });
+
+  var assisters = PLAYERS.filter(function (p) { return p.a >= 2; })
+    .sort(function (a, b) { return b.a - a.a || b.g - a.g; });
+  hBarChart(document.getElementById("chart-assists"),
+    assisters.map(function (p) {
+      return {
+        label: p.nome, value: p.a,
+        tip: "<b>" + p.nome + " · " + p.sel + "</b>" + p.a + " assistências · " +
+             p.g + " gols<br>" + p.j + " jogos · nota " + fmt1(p.nota)
+      };
+    }),
+    { padL: 150, aria: "Líderes de assistências da Copa de 2022" });
+
+  /* barras horizontais agrupadas: gols pró × gols contra */
+  (function teamsChart() {
+    var mount = document.getElementById("chart-teams");
+    var W = 520, groupH = 52, padL = 110, padR = 36, padT = 4;
+    var H = padT + TEAMS.length * groupH;
+    var max = 16, span = W - padL - padR;
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Gols pró e contra por seleção" });
+
+    TEAMS.forEach(function (t, i) {
+      var y = padT + i * groupH;
+      var cat = svgEl("text", { x: padL - 10, y: y + groupH / 2 + 4, "text-anchor": "end", "class": "cat" });
+      cat.textContent = t.sel;
+      svg.appendChild(cat);
+
+      [{ v: t.gp, cv: "--s1", n: "Gols pró" }, { v: t.gc, cv: "--s2", n: "Gols contra" }]
+        .forEach(function (s, k) {
+          var by = y + 8 + k * 18;
+          var w = Math.max(3, (s.v / max) * span);
+          var bar = svgEl("rect", {
+            x: padL, y: by, width: w, height: 14, rx: 3,
+            fill: "var(" + s.cv + ")", "class": "bar"
+          });
+          var tip = "<b>" + t.sel + " · " + t.campanha + "</b>" + s.n + ": " + s.v +
+                    " em " + t.j + " jogos<br>Campanha: " + t.v + "V " + t.e + "E " + t.d + "D";
+          bar.addEventListener("mouseenter", function (e) { showTip(e, tip); });
+          bar.addEventListener("mousemove", moveTip);
+          bar.addEventListener("mouseleave", hideTip);
+          svg.appendChild(bar);
+
+          var val = svgEl("text", { x: padL + w + 7, y: by + 11, "class": "val" });
+          val.textContent = s.v;
+          svg.appendChild(val);
+        });
+    });
+    svg.appendChild(svgEl("line", { x1: padL, y1: padT, x2: padL, y2: H - 2, "class": "axis" }));
+    mount.appendChild(svg);
+  })();
+
+  /* colunas: gols por fase, com média por jogo no rótulo */
+  (function stagesChart() {
+    var mount = document.getElementById("chart-stages");
+    var W = 520, H = 260, padL = 8, padB = 28, padT = 26;
+    var max = 120, innerH = H - padT - padB;
+    var colW = (W - padL * 2) / STAGES.length;
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Gols por fase do torneio" });
+
+    [0, 40, 80, 120].forEach(function (g) {
+      var y = padT + innerH - (g / max) * innerH;
+      svg.appendChild(svgEl("line", { x1: padL, y1: y, x2: W - padL, y2: y, "class": g === 0 ? "axis" : "grid" }));
+    });
+
+    STAGES.forEach(function (s, i) {
+      var h = Math.max(3, (s.gols / max) * innerH);
+      var x = padL + i * colW + colW * 0.18;
+      var w = colW * 0.64;
+      var y = padT + innerH - h;
+      var media = s.gols / s.jogos;
+
+      var bar = svgEl("rect", { x: x, y: y, width: w, height: h, rx: 4, fill: "var(--s1)", "class": "bar" });
+      var tip = "<b>" + s.fase + "</b>" + s.gols + " gols em " + s.jogos +
+                (s.jogos > 1 ? " jogos" : " jogo") + "<br>Média: " + fmt2(media) + " por partida";
+      bar.addEventListener("mouseenter", function (e) { showTip(e, tip); });
+      bar.addEventListener("mousemove", moveTip);
+      bar.addEventListener("mouseleave", hideTip);
+      svg.appendChild(bar);
+
+      var val = svgEl("text", { x: x + w / 2, y: y - 7, "text-anchor": "middle", "class": "val" });
+      val.textContent = s.gols;
+      svg.appendChild(val);
+
+      var lab = svgEl("text", { x: x + w / 2, y: H - 8, "text-anchor": "middle", "class": "cat" });
+      lab.textContent = s.fase;
+      svg.appendChild(lab);
+    });
+    mount.appendChild(svg);
+  })();
+})();
+</script>
+
+</body>
+</html>
